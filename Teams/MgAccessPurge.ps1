@@ -95,7 +95,7 @@ foreach ($team in $teams) {
 
     "INFO`tStarting channel verification for Team: {0}" -f $team.DisplayName | Write-Log
 
-    $teamUsers = Get-MgTeamMember -TeamId $team.Id
+    $teamUsers = Get-MgTeamMember -TeamId $team.Id -All
     $teamOwners = $teamUsers | Where-Object { $_.Roles -contains 'owner' }
     $teamUserInfo = $teamUsers | Where-Object { $_['userId'] -eq $userInfo.Id }
     if (
@@ -136,7 +136,8 @@ foreach ($team in $teams) {
             else{
                 try {
                     # Remove-MgTeamChannelMember -TeamId $team.Id -ChannelId $channel.Id -ConversationMemberId $userChannelInfo.Id -ErrorAction Stop
-                    Invoke-MgGraphRequest -Method DELETE -Uri "https://graph.microsoft.com/v1.0/teams/$($team.Id)/channels/$($channel.Id)/members/$($userChannelInfo.id)" -ErrorAction Stop
+                    $uri = 'https://graph.microsoft.com/v1.0/teams/{0}/channels/{1}/members/{2}' -f $team.Id, $channel.Id, $channelUserInfo.id
+                    Invoke-MgGraphRequest -Method DELETE -Uri $uri -ErrorAction Stop
                     "INFO`tRemoved user from channel: {0}" -f $channel.DisplayName | Write-Log
                 }
                 catch {
