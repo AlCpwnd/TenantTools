@@ -58,7 +58,7 @@ $endDate   = (Get-Date).ToUniversalTime()
 
 $body = @{
     "@odata.type"       = "#microsoft.graph.security.auditLogQuery"
-    displayName         = "{0}-{1}-{2}" -f $startDate.ToString('dd/MM/yyyy'),$endDate.ToString('dd/MM/yyyy'), $userInfo.DisplayName
+    displayName         = "{0}-{1}-User-{2}" -f $startDate.ToString('dd/MM/yyyy'),$endDate.ToString('dd/MM/yyyy'), $userInfo.DisplayName
     filterStartDateTime = $startDate.ToString("o")
     filterEndDateTime   = $endDate.ToString("o")
     
